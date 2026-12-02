@@ -1,0 +1,2544 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REPORTE DE ACCIONES MILITARES(RAM)</title>
+  <!-- Carga de Tailwind CSS para diseño responsivo en móvil y escritorio -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Librería html2pdf.js para descarga directa de PDF desde el navegador -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- Tipografía Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm;
+      }
+
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 10pt;
+      }
+
+      .no-print {
+        display: none !important;
+      }
+
+      .print-container {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .print-break-inside-avoid {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen antialiased selection:bg-sky-700 selection:text-white">
+  <div id="app" class="min-h-screen flex flex-col">
+
+    <!-- Barra Superior -->
+    <header class="no-print bg-slate-900 text-white border-b border-slate-800 sticky top-0 z-30 shadow-sm">
+      <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-sky-700 border border-sky-500/40 flex items-center justify-center font-extrabold text-sm tracking-wider shrink-0">
+            RAM
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h1 class="text-sm sm:text-base font-bold tracking-tight truncate">
+                REPORTE DE ACCIONES MILITARES(RAM)
+              </h1>
+              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700/60">
+                NO CONFIDENCIAL · iPHONE / ANDROID
+              </span>
+            </div>
+            <p class="text-xs text-slate-300 truncate">
+              Unidades: ALAR1 · GRUP7 · GRU11 · GRUP6 · AGTUM
+            </p>
+          </div>
+        </div>
+
+        <div id="session-badge-container" class="flex items-center gap-2 ml-auto"></div>
+      </div>
+
+      <!-- Navegación Principal -->
+      <nav id="main-nav" class="hidden border-t border-slate-800 bg-slate-950/70">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 flex items-stretch gap-1 sm:gap-2 overflow-x-auto">
+          <button
+            type="button"
+            data-tab="formulario"
+            class="tab-btn flex-1 sm:flex-initial py-3 px-3 sm:px-4 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center justify-center gap-2"
+          >
+            <span>Nuevo Reporte</span>
+          </button>
+          <button
+            type="button"
+            data-tab="centralizados"
+            class="tab-btn flex-1 sm:flex-initial py-3 px-3 sm:px-4 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center justify-center gap-2"
+          >
+            <span>Reportes Centralizados</span>
+            <span id="nav-count-badge" class="px-2 py-0.5 text-[11px] rounded-full bg-slate-800 text-slate-200 font-bold">0</span>
+          </button>
+          <button
+            type="button"
+            data-tab="consolidado"
+            class="tab-btn flex-1 sm:flex-initial py-3 px-3 sm:px-4 text-xs sm:text-sm font-semibold border-b-2 transition-colors whitespace-nowrap flex items-center justify-center gap-2"
+          >
+            <span>Reporte General (PDF)</span>
+          </button>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Notificaciones Toast -->
+    <div id="toast-container" class="no-print fixed bottom-4 right-4 left-4 sm:left-auto sm:w-96 z-50 pointer-events-none space-y-2"></div>
+
+    <!-- Cuerpo Principal -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6">
+
+      <!-- ===================================================================== -->
+      <!-- VISTA 0: ACCESO RESTRINGIDO POR CORREO ELECTRÓNICO AUTORIZADO        -->
+      <!-- ===================================================================== -->
+      <section id="view-login" class="no-print max-w-2xl mx-auto py-4 sm:py-8">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div class="bg-slate-900 text-white p-5 sm:p-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-400">
+              Acceso Restringido · Lista Blanca de Correos
+            </span>
+            <h2 class="text-xl sm:text-2xl font-bold mt-1">
+              REPORTE DE ACCIONES MILITARES(RAM)
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">
+              Ingreso restringido a correos electrónicos autorizados para <strong>ALAR1</strong>, <strong>GRUP7</strong>, <strong>GRU11</strong>, <strong>GRUP6</strong> y <strong>AGTUM</strong>.
+            </p>
+          </div>
+
+          <div class="p-5 sm:p-6 space-y-5">
+            <form id="login-form" class="space-y-3" novalidate>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div class="sm:col-span-2">
+                  <label for="login-email-input" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1">
+                    Correo electrónico autorizado
+                  </label>
+                  <input
+                    id="login-email-input"
+                    type="email"
+                    placeholder="correo@dominio.pe"
+                    class="w-full rounded-xl border border-slate-300 px-3.5 py-3 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                  />
+                </div>
+                <div>
+                  <label for="login-unit-select" class="block text-xs font-bold uppercase tracking-wide text-slate-700 mb-1">
+                    Unidad
+                  </label>
+                  <select
+                    id="login-unit-select"
+                    class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-3 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                  >
+                    <option value="ALAR1">ALAR1</option>
+                    <option value="GRUP7">GRUP7</option>
+                    <option value="GRU11">GRU11</option>
+                    <option value="GRUP6">GRUP6</option>
+                    <option value="AGTUM">AGTUM</option>
+                  </select>
+                </div>
+              </div>
+              <button
+                type="submit"
+                class="w-full sm:w-auto rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm px-6 py-3 transition"
+              >
+                Ingresar
+              </button>
+            </form>
+
+            <div id="login-error-box" class="hidden rounded-xl border border-rose-200 bg-rose-50 p-3.5 text-xs sm:text-sm text-rose-800">
+              <p class="font-bold">Acceso restringido</p>
+              <p id="login-error-detail" class="mt-0.5"></p>
+            </div>
+
+            <!-- Área modificada: Correos autorizados registrados / administrar (registro individual por unidad) -->
+            <div class="space-y-3 pt-3 border-t border-slate-100">
+              <div>
+                <span class="block text-xs font-bold uppercase tracking-wide text-slate-700">
+                  Correos autorizados registrados / administrar
+                </span>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Registra un correo individualmente indicando a qué unidad pertenece.
+                </p>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="new-auth-email-input"
+                  type="email"
+                  placeholder="Nuevo correo autorizado..."
+                  class="flex-1 rounded-xl border border-slate-300 bg-slate-50 px-3.5 py-2.5 text-sm text-slate-900 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+                <select
+                  id="new-auth-unit-select"
+                  class="rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600 shrink-0"
+                >
+                  <option value="ALAR1">ALAR1</option>
+                  <option value="GRUP7">GRUP7</option>
+                  <option value="GRU11">GRU11</option>
+                  <option value="GRUP6">GRUP6</option>
+                  <option value="AGTUM">AGTUM</option>
+                </select>
+                <button
+                  type="button"
+                  id="btn-add-auth-email"
+                  class="rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition shrink-0"
+                >
+                  Agregar
+                </button>
+              </div>
+
+              <div id="authorized-entries-list" class="space-y-2"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VISTA 1: FORMULARIO RAM                                               -->
+      <!-- ===================================================================== -->
+      <section id="view-formulario" class="no-print hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-sky-700">
+              REPORTE DE ACCIONES MILITARES(RAM) · iPHONE Y ANDROID
+            </p>
+            <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+              REPORTE DE ACCIONES MILITARES(RAM)
+            </h2>
+            <p id="active-user-caption" class="text-xs sm:text-sm text-slate-600 mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              id="btn-open-workspace-modal"
+              class="rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold text-xs sm:text-sm px-3.5 py-2.5 transition"
+            >
+              Google Workspace
+            </button>
+            <button
+              type="button"
+              id="btn-reset-form"
+              class="rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm px-3.5 py-2.5 transition"
+            >
+              Limpiar campos
+            </button>
+          </div>
+        </div>
+
+        <form id="ram-form" class="space-y-5" novalidate>
+
+          <!-- CABECERA, TIPO/ETAPA, CÓDIGO AUTOMÁTICO, FECHA, HORA Y UNIDAD -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Cabecera</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">REPORTE DE ACCIONES MILITARES(RAM)</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="report-title-header" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Título
+                </label>
+                <input
+                  id="report-title-header"
+                  type="text"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+
+              <div>
+                <label for="report-stage-type" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Tipo o etapa
+                </label>
+                <select
+                  id="report-stage-type"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                >
+                  <option value="PRELIMINAR">PRELIMINAR</option>
+                  <option value="AVANCE">AVANCE</option>
+                  <option value="FINAL">FINAL</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="unit-reporting" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Unidad que reporta
+                </label>
+                <select
+                  id="unit-reporting"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                >
+                  <option value="ALAR1">ALAR1</option>
+                  <option value="GRUP7">GRUP7</option>
+                  <option value="GRU11">GRU11</option>
+                  <option value="GRUP6">GRUP6</option>
+                  <option value="AGTUM">AGTUM</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="report-date" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Fecha (automática dd-mm-aaaa)
+                </label>
+                <input
+                  id="report-date"
+                  type="text"
+                  placeholder="dd-mm-aaaa"
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+
+              <div>
+                <label for="report-hour" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Hora (08:00 hrs a 20:00 hrs)
+                </label>
+                <select
+                  id="report-hour"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-medium text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                ></select>
+              </div>
+            </div>
+
+            <div>
+              <label for="ram-code" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Código RAM automático (N°001/fecha/BIRD/COAID-9/unidad que reporta)
+              </label>
+              <input
+                id="ram-code"
+                type="text"
+                readonly
+                class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm font-mono font-bold text-slate-900 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label for="summary-intro" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Resumen / Introducción
+              </label>
+              <textarea
+                id="summary-intro"
+                rows="3"
+                placeholder="Escriba el resumen o introducción..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+              ></textarea>
+            </div>
+
+            <div>
+              <label for="detailed-description" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Descripción detallada
+              </label>
+              <textarea
+                id="detailed-description"
+                rows="3"
+                placeholder="Escriba la descripción detallada..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- 1. HECHOS -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Sección 1</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">1. HECHOS</h3>
+            </div>
+            <div>
+              <label for="facts-free" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Hechos
+              </label>
+              <textarea
+                id="facts-free"
+                rows="4"
+                placeholder="Escriba los hechos..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- 2. UBICACIÓN -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Sección 2</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">2. UBICACIÓN</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="loc-region" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Región
+                </label>
+                <input
+                  id="loc-region"
+                  type="text"
+                  placeholder="Escriba la región..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+
+              <div>
+                <label for="loc-province" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Provincia
+                </label>
+                <input
+                  id="loc-province"
+                  type="text"
+                  placeholder="Escriba la provincia..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+
+              <div>
+                <label for="loc-district" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Distrito
+                </label>
+                <input
+                  id="loc-district"
+                  type="text"
+                  placeholder="Escriba el distrito..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="loc-reference" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Lugar / Sector / Referencia exacta
+              </label>
+              <input
+                id="loc-reference"
+                type="text"
+                placeholder="Escriba el lugar, sector o referencia exacta..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+              />
+            </div>
+          </div>
+
+          <!-- 3. EVALUACIÓN DE DAÑOS Y NECESIDADES -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Sección 3</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">3. EVALUACIÓN DE DAÑOS Y NECESIDADES</h3>
+            </div>
+            <div>
+              <label for="damages-free" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Evaluación de daños y necesidades
+              </label>
+              <textarea
+                id="damages-free"
+                rows="4"
+                placeholder="Escriba la evaluación de daños y necesidades..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- 4. ACCIONES REALIZADAS -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-5">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Sección 4</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">4. ACCIONES REALIZADAS</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200">
+              <div>
+                <label for="pers-total" class="block text-xs font-bold uppercase text-slate-600 mb-1">
+                  Efectivos
+                </label>
+                <input
+                  id="pers-total"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+
+              <div>
+                <label for="pers-discounts" class="block text-xs font-bold uppercase text-slate-600 mb-1">
+                  Descuentos
+                </label>
+                <input
+                  id="pers-discounts"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+
+              <div>
+                <label for="pers-available" class="block text-xs font-bold uppercase text-slate-600 mb-1">
+                  Disponibles (auto: Efectivos - Descuentos)
+                </label>
+                <input
+                  id="pers-available"
+                  type="number"
+                  min="0"
+                  step="1"
+                  placeholder="0"
+                  class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm sm:text-base font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="actions-chronology" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                Acciones realizadas y cronología
+              </label>
+              <textarea
+                id="actions-chronology"
+                rows="7"
+                placeholder="Escriba las acciones realizadas y su cronología..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+              ></textarea>
+            </div>
+          </div>
+
+          <!-- 5. FOTOS (CARGA DESDE TELÉFONO CON PIE DE FOTO OPCIONAL) -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Sección 5 · Opcional</span>
+                <h3 class="text-base sm:text-lg font-bold text-slate-900">5. FOTOS</h3>
+                <p class="text-xs text-slate-500 mt-0.5">
+                  Adjunta fotos desde tu cámara o galería. El pie de foto por imagen es opcional.
+                </p>
+              </div>
+              <span id="photos-counter-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 self-start sm:self-center">
+                0 fotos adjuntas
+              </span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row flex-wrap gap-2.5">
+              <label class="cursor-pointer rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-xs sm:text-sm px-4 py-3 flex items-center justify-center gap-2 transition shadow-sm">
+                <span>Agregar fotos (cámara / galería)</span>
+                <input
+                  id="photo-file-input"
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  class="hidden"
+                />
+              </label>
+            </div>
+
+            <div id="photo-preview-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+          </div>
+
+          <!-- RESPONSABLE QUE SUSCRIBE -->
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-6 shadow-sm space-y-4">
+            <div class="border-b border-slate-100 pb-3">
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Responsable</span>
+              <h3 class="text-base sm:text-lg font-bold text-slate-900">Responsable que suscribe</h3>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="officer-role" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Cargo del oficial responsable
+                </label>
+                <input
+                  id="officer-role"
+                  type="text"
+                  placeholder="Escriba el cargo del oficial responsable..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+
+              <div>
+                <label for="officer-rank" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Grado
+                </label>
+                <input
+                  id="officer-rank"
+                  type="text"
+                  placeholder="Escriba el grado..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="officer-fullname" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  Nombres y apellidos
+                </label>
+                <input
+                  id="officer-fullname"
+                  type="text"
+                  placeholder="Escriba nombres y apellidos..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+
+              <div>
+                <label for="officer-nsa" class="block text-xs font-semibold uppercase tracking-wide text-slate-600 mb-1.5">
+                  NSA
+                </label>
+                <input
+                  id="officer-nsa"
+                  type="text"
+                  placeholder="Escriba el NSA..."
+                  class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Botón de Envío y Centralización -->
+          <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 bg-slate-900 text-white p-4 sm:p-5 rounded-2xl shadow-md">
+            <div class="text-xs sm:text-sm text-slate-300">
+              Se guarda localmente (respaldo) y se envía a <strong>Google Workspace</strong> si configuraste la URL del Web App.
+            </div>
+            <button
+              type="submit"
+              class="rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-sm px-6 py-3.5 transition shadow-sm shrink-0"
+            >
+              Guardar y centralizar RAM
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VISTA 2: REPORTES CENTRALIZADOS (FILTRO POR UNIDAD + BÚSQUEDA + ELIM.) -->
+      <!-- ===================================================================== -->
+      <section id="view-centralizados" class="no-print hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-700">
+                Centralización · ALAR1 · GRUP7 · GRU11 · GRUP6 · AGTUM
+              </p>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                Reportes Centralizados
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                Filtra por unidad, busca por código/lugar/resumen, sincroniza desde Google Workspace o abre el Reporte General en PDF.
+              </p>
+            </div>
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                id="btn-sync-workspace"
+                class="rounded-xl border border-sky-300 bg-sky-50 hover:bg-sky-100 text-sky-900 font-bold text-xs sm:text-sm px-3.5 py-2.5 transition"
+              >
+                Sincronizar Workspace
+              </button>
+              <button
+                type="button"
+                id="btn-go-consolidado"
+                class="rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold text-xs sm:text-sm px-4 py-2.5 transition"
+              >
+                Reporte General (PDF)
+              </button>
+              <button
+                type="button"
+                id="btn-clear-reports"
+                class="rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 font-semibold text-xs px-3 py-2.5 transition"
+              >
+                Vaciar lista local
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <div id="centralized-unit-filters" class="flex flex-wrap gap-2"></div>
+            <div class="w-full sm:w-72">
+              <input
+                id="centralized-search-input"
+                type="text"
+                placeholder="Buscar por código RAM, lugar, resumen..."
+                class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div id="centralized-reports-list" class="space-y-4"></div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- VISTA 3: REPORTE GENERAL CONSOLIDADO DESCARGABLE EN PDF              -->
+      <!-- ===================================================================== -->
+      <section id="view-consolidado" class="hidden space-y-5">
+        <div class="no-print bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-sky-700">
+                Consolidado Final para Envío
+              </p>
+              <h2 class="text-lg sm:text-xl font-bold text-slate-900">
+                Reporte General (PDF)
+              </h2>
+              <p class="text-xs sm:text-sm text-slate-600 mt-0.5">
+                Selecciona o filtra reportes y descarga el PDF general final.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap gap-2 shrink-0">
+              <button
+                type="button"
+                id="btn-download-pdf"
+                class="rounded-xl bg-emerald-700 hover:bg-emerald-800 active:scale-[0.99] text-white font-bold text-sm px-5 py-3 transition shadow-sm"
+              >
+                Descargar PDF
+              </button>
+              <button
+                type="button"
+                id="btn-print-pdf"
+                class="rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs sm:text-sm px-4 py-3 transition"
+              >
+                Imprimir / Guardar PDF
+              </button>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
+            <div id="consolidado-unit-filters" class="flex flex-wrap gap-2"></div>
+            <div class="flex items-center gap-3 flex-wrap">
+              <button
+                type="button"
+                id="btn-select-all-consolidado"
+                class="text-xs font-bold text-sky-700 hover:text-sky-900 underline"
+              >
+                Seleccionar todos
+              </button>
+              <button
+                type="button"
+                id="btn-clear-selection-consolidado"
+                class="text-xs font-semibold text-slate-600 hover:text-slate-800 underline"
+              >
+                Limpiar selección
+              </button>
+              <p id="consolidado-summary-caption" class="text-xs font-semibold text-slate-600"></p>
+            </div>
+          </div>
+        </div>
+
+        <article id="consolidated-document" class="print-container bg-white rounded-2xl border border-slate-300 p-5 sm:p-8 shadow-sm space-y-6"></article>
+      </section>
+
+    </main>
+
+    <!-- Modal de Vista Previa Individual -->
+    <div id="report-detail-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-[1px] p-3 sm:p-6 overflow-y-auto">
+      <div class="max-w-3xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden my-4">
+        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3">
+          <div>
+            <p id="modal-subtitle" class="text-xs font-bold uppercase tracking-wider text-sky-400"></p>
+            <h3 id="modal-title" class="text-base sm:text-lg font-bold mt-0.5"></h3>
+          </div>
+          <button
+            type="button"
+            id="btn-close-modal"
+            class="rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 text-xs font-semibold"
+          >
+            Cerrar
+          </button>
+        </div>
+        <div id="modal-body" class="p-5 sm:p-6 space-y-5 max-h-[75vh] overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <!-- Modal de Integración con Google Workspace (Sheets + Drive + Apps Script) -->
+    <div id="workspace-modal" class="no-print fixed inset-0 z-50 hidden bg-slate-950/60 backdrop-blur-[1px] p-3 sm:p-6 overflow-y-auto">
+      <div class="max-w-4xl mx-auto bg-white rounded-2xl border border-slate-200 shadow-xl overflow-hidden my-4">
+        <div class="bg-slate-900 text-white px-5 py-4 flex items-center justify-between gap-3">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-sky-400">
+              Google Workspace · Google Sheets + Google Drive + Google Apps Script
+            </p>
+            <h3 class="text-base sm:text-lg font-bold mt-0.5">
+              Configuración Web App y Código Apps Script (doPost y doGet)
+            </h3>
+          </div>
+          <button
+            type="button"
+            id="btn-close-workspace-modal"
+            class="rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 text-xs font-semibold"
+          >
+            Cerrar
+          </button>
+        </div>
+
+        <div class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto text-xs sm:text-sm text-slate-800">
+          <div class="rounded-xl bg-sky-50 border border-sky-200 p-4 space-y-1.5">
+            <p class="font-bold text-sky-950">Pasos para conectar con Google Workspace:</p>
+            <ol class="list-decimal pl-5 space-y-1 text-sky-900 text-xs">
+              <li>Crea una hoja de cálculo en <strong>Google Sheets</strong> y una carpeta en <strong>Google Drive</strong> para almacenar las imágenes.</li>
+              <li>En Google Sheets, ve a <strong>Extensiones → Apps Script</strong>, pega el código completo de abajo, reemplaza <code>DRIVE_FOLDER_ID</code> y coloca los correos autorizados en <code>AUTHORIZED_EMAILS</code>.</li>
+              <li>Haz clic en <strong>Implementar → Nueva implementación → Aplicación web</strong>, configura el acceso y copia la URL del Web App (<code>/exec</code>) aquí.</li>
+            </ol>
+          </div>
+
+          <div class="space-y-2">
+            <label for="workspace-webapp-url" class="block text-xs font-bold uppercase tracking-wide text-slate-700">
+              URL del Web App de Google Apps Script (/exec)
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input
+                id="workspace-webapp-url"
+                type="url"
+                placeholder="https://script.google.com/macros/s/AKfycbx.../exec"
+                class="flex-1 rounded-xl border border-slate-300 px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-sky-600"
+              />
+              <button
+                type="button"
+                id="btn-save-workspace-url"
+                class="rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs sm:text-sm px-4 py-2.5 transition shrink-0"
+              >
+                Guardar URL
+              </button>
+            </div>
+            <p id="workspace-status-caption" class="text-xs text-slate-500"></p>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wide text-slate-700">
+                Código completo de Google Apps Script (doPost y doGet)
+              </span>
+              <button
+                type="button"
+                id="btn-copy-apps-script"
+                class="rounded-lg border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-xs px-3 py-1.5 transition"
+              >
+                Copiar código Apps Script
+              </button>
+            </div>
+            <pre id="apps-script-code-block" class="rounded-xl bg-slate-900 text-slate-100 p-4 text-[11px] leading-relaxed overflow-x-auto select-all"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =======================================================================
+      // 1. CORREOS AUTORIZADOS POR UNIDAD Y 5 UNIDADES
+      // =======================================================================
+      const UNIT_CODES = ['ALAR1', 'GRUP7', 'GRU11', 'GRUP6', 'AGTUM'];
+
+      const DEFAULT_AUTHORIZED_ENTRIES = [
+        { email: 'alar1.ram@autorizado.pe', unit: 'ALAR1' },
+        { email: 'grup7.ram@autorizado.pe', unit: 'GRUP7' },
+        { email: 'gru11.ram@autorizado.pe', unit: 'GRU11' },
+        { email: 'grup6.ram@autorizado.pe', unit: 'GRUP6' },
+        { email: 'agtum.ram@autorizado.pe', unit: 'AGTUM' }
+      ];
+
+      const UNITS_CONFIG = {
+        ALAR1: {
+          code: 'ALAR1',
+          badgeClass: 'bg-sky-100 text-sky-900 border-sky-300'
+        },
+        GRUP7: {
+          code: 'GRUP7',
+          badgeClass: 'bg-indigo-100 text-indigo-900 border-indigo-300'
+        },
+        GRU11: {
+          code: 'GRU11',
+          badgeClass: 'bg-amber-100 text-amber-950 border-amber-300'
+        },
+        GRUP6: {
+          code: 'GRUP6',
+          badgeClass: 'bg-emerald-100 text-emerald-900 border-emerald-300'
+        },
+        AGTUM: {
+          code: 'AGTUM',
+          badgeClass: 'bg-purple-100 text-purple-900 border-purple-300'
+        }
+      };
+
+      const HOUR_OPTIONS = [
+        '08:00 hrs',
+        '09:00 hrs',
+        '10:00 hrs',
+        '11:00 hrs',
+        '12:00 hrs',
+        '13:00 hrs',
+        '14:00 hrs',
+        '15:00 hrs',
+        '16:00 hrs',
+        '17:00 hrs',
+        '18:00 hrs',
+        '19:00 hrs',
+        '20:00 hrs'
+      ];
+
+      const STORAGE_KEYS = {
+        REPORTS: 'ram_web_reports_v7',
+        WORKSPACE_URL: 'ram_web_workspace_url_v7',
+        SESSION: 'ram_web_session_v7',
+        ALLOWLIST: 'ram_web_allowlist_v7'
+      };
+
+      // =======================================================================
+      // 2. CÓDIGO COMPLETO DE GOOGLE APPS SCRIPT (doPost Y doGet)
+      // =======================================================================
+      const APPS_SCRIPT_FULL_CODE = `const AUTHORIZED_EMAILS = [
+  'alar1.ram@autorizado.pe',
+  'grup7.ram@autorizado.pe',
+  'gru11.ram@autorizado.pe',
+  'grup6.ram@autorizado.pe',
+  'agtum.ram@autorizado.pe'
+];
+
+const SHEET_NAME = 'REPORTES_RAM';
+const DRIVE_FOLDER_ID = 'REEMPLAZA_CON_TU_ID_DE_CARPETA_DRIVE';
+
+function getOrCreateSheet_() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let sheet = ss.getSheetByName(SHEET_NAME);
+  if (!sheet) {
+    sheet = ss.insertSheet(SHEET_NAME);
+    sheet.appendRow([
+      'ID_REPORTE',
+      'TIMESTAMP',
+      'CORREO_AUTORIZADO',
+      'UNIDAD_REPORTANTE',
+      'TITULO_REPORTE',
+      'TIPO_ETAPA',
+      'CODIGO_RAM',
+      'FECHA',
+      'HORA',
+      'RESUMEN_INTRODUCCION',
+      'DESCRIPCION_DETALLADA',
+      'HECHOS',
+      'REGION',
+      'PROVINCIA',
+      'DISTRITO',
+      'REFERENCIA',
+      'DANOS_NECESIDADES',
+      'EFECTIVOS',
+      'DESCUENTOS',
+      'DISPONIBLES',
+      'ACCIONES_CRONOLOGIA',
+      'CARGO_RESPONSABLE',
+      'GRADO_RESPONSABLE',
+      'NOMBRES_APELLIDOS_RESPONSABLE',
+      'NSA_RESPONSABLE',
+      'FOTOS_JSON'
+    ]);
+  }
+  return sheet;
+}
+
+function savePhotosToDrive_(photos, unitCode, ramCode) {
+  if (!Array.isArray(photos) || !photos.length) return [];
+  if (!DRIVE_FOLDER_ID || DRIVE_FOLDER_ID === 'REEMPLAZA_CON_TU_ID_DE_CARPETA_DRIVE') {
+    return photos.map((p, idx) => ({
+      id: p.id || ('foto_' + (idx + 1)),
+      caption: p.caption || '',
+      driveUrl: '',
+      src: p.src || ''
+    }));
+  }
+
+  const folder = DriveApp.getFolderById(DRIVE_FOLDER_ID);
+  const saved = [];
+
+  photos.forEach((p, idx) => {
+    const caption = p && p.caption ? String(p.caption) : '';
+    const src = p && p.src ? String(p.src) : '';
+    const match = src.match(/^data:(image\\/[a-zA-Z0-9+.-]+);base64,(.+)$/);
+    if (match) {
+      const mimeType = match[1];
+      const ext = mimeType.split('/')[1] || 'jpg';
+      const bytes = Utilities.base64Decode(match[2]);
+      const cleanRam = String(ramCode || 'RAM').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 35);
+      const fileName = (unitCode || 'UNIDAD') + '_' + cleanRam + '_foto_' + (idx + 1) + '_' + Date.now() + '.' + ext;
+      const blob = Utilities.newBlob(bytes, mimeType, fileName);
+      const file = folder.createFile(blob);
+      file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      const fileId = file.getId();
+      saved.push({
+        id: p.id || ('foto_' + (idx + 1)),
+        caption: caption,
+        driveUrl: file.getUrl(),
+        src: 'https://drive.google.com/uc?export=view&id=' + fileId
+      });
+    } else if (src) {
+      saved.push({
+        id: p.id || ('foto_' + (idx + 1)),
+        caption: caption,
+        driveUrl: '',
+        src: src
+      });
+    }
+  });
+
+  return saved;
+}
+
+function doPost(e) {
+  try {
+    const payload = JSON.parse((e && e.postData && e.postData.contents) || '{}');
+    const email = String(payload.submittedByEmail || '').trim().toLowerCase();
+
+    if (!AUTHORIZED_EMAILS.map(x => x.toLowerCase()).includes(email)) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: 'Correo electrónico no autorizado.' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const sheet = getOrCreateSheet_();
+    const unitCode = String(payload.unitReporting || payload.unit || 'ALAR1').trim();
+    const savedPhotos = savePhotosToDrive_(payload.photos || [], unitCode, payload.ramCode || '');
+    const reportId = String(payload.id || ('rep-' + Date.now()));
+
+    sheet.appendRow([
+      reportId,
+      new Date().toISOString(),
+      email,
+      unitCode,
+      String(payload.reportTitleHeader || 'REPORTE DE ACCIONES MILITARES(RAM)'),
+      String(payload.reportStageType || 'PRELIMINAR'),
+      String(payload.ramCode || ''),
+      String(payload.reportDate || ''),
+      String(payload.reportHour || ''),
+      String(payload.summaryIntro || ''),
+      String(payload.detailedDescription || ''),
+      String(payload.facts || ''),
+      String(payload.region || ''),
+      String(payload.province || ''),
+      String(payload.district || ''),
+      String(payload.reference || ''),
+      String(payload.damages || ''),
+      String(payload.totalPersonnel ?? ''),
+      String(payload.discounts ?? ''),
+      String(payload.availablePersonnel ?? ''),
+      String(payload.actionsChronology || ''),
+      String(payload.officerRole || ''),
+      String(payload.officerRank || ''),
+      String(payload.officerFullName || ''),
+      String(payload.officerNsa || ''),
+      JSON.stringify(savedPhotos)
+    ]);
+
+    return ContentService
+      .createTextOutput(JSON.stringify({
+        ok: true,
+        id: reportId,
+        photosSaved: savedPhotos.length
+      }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: String(err.message || err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
+function doGet(e) {
+  try {
+    const email = String((e && e.parameter && e.parameter.email) || '').trim().toLowerCase();
+    if (!email || !AUTHORIZED_EMAILS.map(x => x.toLowerCase()).includes(email)) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: false, error: 'Correo no autorizado para consultar reportes.' }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const sheet = getOrCreateSheet_();
+    const values = sheet.getDataRange().getValues();
+    if (values.length <= 1) {
+      return ContentService
+        .createTextOutput(JSON.stringify({ ok: true, reports: [] }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    const reports = [];
+    for (let i = 1; i < values.length; i++) {
+      const row = values[i];
+      let photos = [];
+      try {
+        photos = row[25] ? JSON.parse(row[25]) : [];
+      } catch (parseErr) {
+        photos = [];
+      }
+
+      const unitReporting = String(row[3] || 'ALAR1');
+      reports.push({
+        id: String(row[0] || ('sheet-row-' + i)),
+        unit: unitReporting,
+        submittedByEmail: String(row[2] || ''),
+        unitReporting: unitReporting,
+        reportTitleHeader: String(row[4] || 'REPORTE DE ACCIONES MILITARES(RAM)'),
+        reportStageType: String(row[5] || 'PRELIMINAR'),
+        ramCode: String(row[6] || ''),
+        reportDate: String(row[7] || ''),
+        reportHour: String(row[8] || ''),
+        summaryIntro: String(row[9] || ''),
+        detailedDescription: String(row[10] || ''),
+        facts: String(row[11] || ''),
+        region: String(row[12] || ''),
+        province: String(row[13] || ''),
+        district: String(row[14] || ''),
+        reference: String(row[15] || ''),
+        damages: String(row[16] || ''),
+        totalPersonnel: String(row[17] || ''),
+        discounts: String(row[18] || ''),
+        availablePersonnel: String(row[19] || ''),
+        actionsChronology: String(row[20] || ''),
+        officerRole: String(row[21] || ''),
+        officerRank: String(row[22] || ''),
+        officerFullName: String(row[23] || ''),
+        officerNsa: String(row[24] || ''),
+        photos: photos
+      });
+    }
+
+    reports.reverse();
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: true, reports: reports }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (err) {
+    return ContentService
+      .createTextOutput(JSON.stringify({ ok: false, error: String(err.message || err) }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}`;
+
+      // =======================================================================
+      // 3. FECHA AUTOMÁTICA Y CÓDIGO CORRELATIVO DESDE 001
+      // =======================================================================
+      function getSystemDateFormatted() {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = String(now.getFullYear());
+        return `${dd}-${mm}-${yyyy}`;
+      }
+
+      function generateNextRamCode(existingReportsCount, dateStr, unitCode) {
+        const correlative = String(Math.max(0, existingReportsCount) + 1).padStart(3, '0');
+        const cleanDate = String(dateStr || getSystemDateFormatted()).trim() || getSystemDateFormatted();
+        const cleanUnit = UNIT_CODES.includes(unitCode) ? unitCode : 'ALAR1';
+        return `N°${correlative}/${cleanDate}/BIRD/COAID-9/${cleanUnit}`;
+      }
+
+      function createEmptyFormState(existingCount = 0, unitCode = 'ALAR1') {
+        const sysDate = getSystemDateFormatted();
+        const validUnit = UNIT_CODES.includes(unitCode) ? unitCode : 'ALAR1';
+        return {
+          unit: validUnit,
+          reportTitleHeader: 'REPORTE DE ACCIONES MILITARES(RAM)',
+          reportStageType: 'PRELIMINAR',
+          unitReporting: validUnit,
+          reportDate: sysDate,
+          reportHour: '08:00 hrs',
+          ramCode: generateNextRamCode(existingCount, sysDate, validUnit),
+          summaryIntro: '',
+          detailedDescription: '',
+          facts: '',
+          region: '',
+          province: '',
+          district: '',
+          reference: '',
+          damages: '',
+          totalPersonnel: '',
+          discounts: '',
+          availablePersonnel: '',
+          actionsChronology: '',
+          photos: [],
+          officerRole: '',
+          officerRank: '',
+          officerFullName: '',
+          officerNsa: ''
+        };
+      }
+
+      // =======================================================================
+      // 4. ESTADO Y PERSISTENCIA LOCAL
+      // =======================================================================
+      const state = {
+        session: null,
+        authorizedEntries: DEFAULT_AUTHORIZED_ENTRIES.map((x) => ({ ...x })),
+        activeTab: 'formulario',
+        centralizedFilter: 'TODAS',
+        centralizedSearch: '',
+        consolidadoFilter: 'TODAS',
+        selectedReportIds: null,
+        workspaceWebAppUrl: '',
+        reports: [],
+        form: createEmptyFormState(0, 'ALAR1')
+      };
+
+      function saveReportsToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.REPORTS, JSON.stringify(state.reports));
+        } catch (err) {
+          // Mantener en memoria si supera el límite de almacenamiento
+        }
+      }
+
+      function saveAllowlistToStorage() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.ALLOWLIST, JSON.stringify(state.authorizedEntries));
+        } catch (err) {
+          // Ignorar error de almacenamiento
+        }
+      }
+
+      function normalizeAllowlistEntries(rawList) {
+        if (!Array.isArray(rawList)) return [];
+        const result = [];
+        for (const item of rawList) {
+          if (typeof item === 'string') {
+            const clean = item.trim().toLowerCase();
+            if (clean) {
+              const inferred = inferUnitFromEmail(clean);
+              result.push({ email: clean, unit: inferred });
+            }
+          } else if (item && typeof item === 'object') {
+            const cleanEmail = String(item.email || '').trim().toLowerCase();
+            const cleanUnit = UNIT_CODES.includes(item.unit) ? item.unit : inferUnitFromEmail(cleanEmail);
+            if (cleanEmail) {
+              result.push({ email: cleanEmail, unit: cleanUnit });
+            }
+          }
+        }
+        return result;
+      }
+
+      function loadStateFromStorage() {
+        try {
+          const savedAllowlistRaw = localStorage.getItem(STORAGE_KEYS.ALLOWLIST);
+          if (savedAllowlistRaw) {
+            const parsedList = JSON.parse(savedAllowlistRaw);
+            const normalized = normalizeAllowlistEntries(parsedList);
+            if (normalized.length > 0) {
+              state.authorizedEntries = normalized;
+            }
+          }
+
+          const savedUrl = localStorage.getItem(STORAGE_KEYS.WORKSPACE_URL);
+          if (savedUrl) state.workspaceWebAppUrl = savedUrl;
+
+          const savedReportsRaw = localStorage.getItem(STORAGE_KEYS.REPORTS);
+          if (savedReportsRaw) {
+            const parsed = JSON.parse(savedReportsRaw);
+            if (Array.isArray(parsed)) {
+              state.reports = parsed;
+            }
+          }
+
+          state.form = createEmptyFormState(state.reports.length, 'ALAR1');
+
+          const savedSessionRaw = localStorage.getItem(STORAGE_KEYS.SESSION);
+          if (savedSessionRaw) {
+            const parsedSession = JSON.parse(savedSessionRaw);
+            if (parsedSession && findAuthorizedEntry(parsedSession.email)) {
+              state.session = parsedSession;
+              state.form = createEmptyFormState(state.reports.length, parsedSession.unit || 'ALAR1');
+            }
+          }
+        } catch (err) {
+          state.reports = [];
+          state.form = createEmptyFormState(0, 'ALAR1');
+        }
+      }
+
+      // =======================================================================
+      // 5. UTILIDADES, AUTORIZACIÓN Y NOTIFICACIONES
+      // =======================================================================
+      function escapeHtml(value) {
+        return String(value ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function showToast(message, type = 'info') {
+        const container = document.getElementById('toast-container');
+        if (!container) return;
+        const palette = {
+          success: 'bg-emerald-900 text-emerald-50 border-emerald-600',
+          error: 'bg-rose-900 text-rose-50 border-rose-600',
+          info: 'bg-slate-900 text-white border-slate-700'
+        };
+        const el = document.createElement('div');
+        el.className = `pointer-events-auto rounded-xl border px-4 py-3 text-xs sm:text-sm font-medium shadow-lg transition-opacity ${palette[type] || palette.info}`;
+        el.textContent = message;
+        container.appendChild(el);
+
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 250);
+        }, 3400);
+      }
+
+      function findAuthorizedEntry(email) {
+        const clean = String(email || '').trim().toLowerCase();
+        return state.authorizedEntries.find((entry) => String(entry.email).trim().toLowerCase() === clean) || null;
+      }
+
+      function isEmailAuthorized(email) {
+        return Boolean(findAuthorizedEntry(email));
+      }
+
+      function inferUnitFromEmail(email) {
+        const matched = findAuthorizedEntry(email);
+        if (matched && UNIT_CODES.includes(matched.unit)) return matched.unit;
+        const clean = String(email || '').trim().toLowerCase();
+        for (const code of UNIT_CODES) {
+          if (clean.includes(code.toLowerCase())) return code;
+        }
+        return 'ALAR1';
+      }
+
+      function inferUnitTag(report) {
+        const blob = `${report.unitReporting || ''} ${report.unit || ''}`.toUpperCase();
+        for (const code of UNIT_CODES) {
+          if (blob.includes(code)) return code;
+        }
+        return 'ALAR1';
+      }
+
+      function parseNumericValue(val) {
+        const num = parseInt(String(val ?? '').replace(/[^\d-]/g, ''), 10);
+        return Number.isNaN(num) ? 0 : Math.max(0, num);
+      }
+
+      // =======================================================================
+      // 6. AUTENTICACIÓN Y NAVEGACIÓN
+      // =======================================================================
+      function authenticateEmail(email, selectedUnit) {
+        const trimmed = String(email || '').trim();
+        const errorBox = document.getElementById('login-error-box');
+        const errorDetail = document.getElementById('login-error-detail');
+
+        if (!trimmed) {
+          errorDetail.textContent = 'Escribe un correo electrónico autorizado para ingresar.';
+          errorBox.classList.remove('hidden');
+          return;
+        }
+
+        const matchedEntry = findAuthorizedEntry(trimmed);
+        if (!matchedEntry) {
+          errorDetail.textContent = `El correo "${trimmed}" no está autorizado en la lista de correos permitidos.`;
+          errorBox.classList.remove('hidden');
+          showToast('Acceso denegado: correo no autorizado.', 'error');
+          return;
+        }
+
+        const chosenUnit = UNIT_CODES.includes(selectedUnit) ? selectedUnit : matchedEntry.unit;
+        errorBox.classList.add('hidden');
+        const session = {
+          email: trimmed.toLowerCase(),
+          unit: chosenUnit
+        };
+        state.session = session;
+        try {
+          localStorage.setItem(STORAGE_KEYS.SESSION, JSON.stringify(session));
+        } catch (err) {
+          // Ignorar error de almacenamiento
+        }
+
+        state.form.unit = chosenUnit;
+        state.form.unitReporting = chosenUnit;
+        state.form.ramCode = generateNextRamCode(state.reports.length, state.form.reportDate, chosenUnit);
+
+        showToast(`Acceso autorizado: ${session.email} (${chosenUnit})`, 'success');
+        renderAll();
+      }
+
+      function logoutSession() {
+        state.session = null;
+        try {
+          localStorage.removeItem(STORAGE_KEYS.SESSION);
+        } catch (err) {
+          // Ignorar error de almacenamiento
+        }
+        showToast('Sesión cerrada.', 'info');
+        renderAll();
+      }
+
+      function setActiveTab(tab) {
+        if (!state.session) return;
+        state.activeTab = tab;
+        renderTabsVisibility();
+        if (tab === 'formulario') {
+          refreshAutomaticRamCodeInForm();
+        } else if (tab === 'centralizados') {
+          renderCentralizedView();
+        } else if (tab === 'consolidado') {
+          renderConsolidatedView();
+        }
+      }
+
+      function renderTabsVisibility() {
+        const loginEl = document.getElementById('view-login');
+        const formEl = document.getElementById('view-formulario');
+        const centEl = document.getElementById('view-centralizados');
+        const consEl = document.getElementById('view-consolidado');
+        const navEl = document.getElementById('main-nav');
+
+        if (!state.session) {
+          loginEl.classList.remove('hidden');
+          formEl.classList.add('hidden');
+          centEl.classList.add('hidden');
+          consEl.classList.add('hidden');
+          navEl.classList.add('hidden');
+          return;
+        }
+
+        loginEl.classList.add('hidden');
+        navEl.classList.remove('hidden');
+
+        formEl.classList.toggle('hidden', state.activeTab !== 'formulario');
+        centEl.classList.toggle('hidden', state.activeTab !== 'centralizados');
+        consEl.classList.toggle('hidden', state.activeTab !== 'consolidado');
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          const active = btn.dataset.tab === state.activeTab;
+          btn.classList.toggle('border-sky-400', active);
+          btn.classList.toggle('text-white', active);
+          btn.classList.toggle('bg-slate-900', active);
+          btn.classList.toggle('border-transparent', !active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+      }
+
+      function renderSessionBadge() {
+        const container = document.getElementById('session-badge-container');
+        if (!container) return;
+
+        if (!state.session) {
+          container.innerHTML = `
+            <span class="text-xs text-slate-400 font-medium px-2.5 py-1.5 rounded-lg bg-slate-800/80">
+              Acceso restringido
+            </span>
+          `;
+          return;
+        }
+
+        container.innerHTML = `
+          <span class="hidden md:inline text-xs font-bold text-white px-2">
+            ${escapeHtml(state.session.email)} · ${escapeHtml(state.session.unit)}
+          </span>
+          <button
+            type="button"
+            id="btn-logout"
+            class="rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-semibold px-3 py-2 transition"
+          >
+            Cambiar correo
+          </button>
+        `;
+
+        const logoutBtn = document.getElementById('btn-logout');
+        if (logoutBtn) logoutBtn.addEventListener('click', logoutSession);
+      }
+
+      // =======================================================================
+      // 7. ÁREA DE CORREOS AUTORIZADOS REGISTRADOS / ADMINISTRAR (INDIVIDUAL)
+      // =======================================================================
+      function renderAuthorizedEntriesList() {
+        const listEl = document.getElementById('authorized-entries-list');
+        if (!listEl) return;
+
+        if (!state.authorizedEntries.length) {
+          listEl.innerHTML = `
+            <div class="rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">
+              No hay correos autorizados registrados. Agrega uno arriba.
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = state.authorizedEntries
+          .map((entry, idx) => {
+            const cfg = UNITS_CONFIG[entry.unit] || UNITS_CONFIG.ALAR1;
+            return `
+              <div class="rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="text-[11px] font-extrabold px-2 py-0.5 rounded border shrink-0 ${cfg.badgeClass}">
+                    ${escapeHtml(entry.unit)}
+                  </span>
+                  <button
+                    type="button"
+                    data-pick-idx="${idx}"
+                    class="pick-auth-email-btn text-xs sm:text-sm font-medium text-slate-900 hover:text-sky-700 truncate text-left"
+                    title="Seleccionar para ingresar"
+                  >
+                    ${escapeHtml(entry.email)}
+                  </button>
+                </div>
+                <button
+                  type="button"
+                  data-remove-idx="${idx}"
+                  class="remove-auth-email-btn rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-rose-700 text-xs font-semibold px-2.5 py-1 shrink-0 transition"
+                >
+                  Eliminar
+                </button>
+              </div>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('.pick-auth-email-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.pickIdx);
+            const item = state.authorizedEntries[idx];
+            if (!item) return;
+            const emailInput = document.getElementById('login-email-input');
+            const unitSelect = document.getElementById('login-unit-select');
+            if (emailInput) emailInput.value = item.email;
+            if (unitSelect) unitSelect.value = item.unit;
+          });
+        });
+
+        listEl.querySelectorAll('.remove-auth-email-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.removeIdx);
+            const removed = state.authorizedEntries[idx];
+            state.authorizedEntries.splice(idx, 1);
+            saveAllowlistToStorage();
+            renderAuthorizedEntriesList();
+            if (removed) {
+              showToast(`Correo ${removed.email} (${removed.unit}) eliminado.`, 'info');
+            }
+          });
+        });
+      }
+
+      function addIndividualAuthorizedEntry() {
+        const emailInput = document.getElementById('new-auth-email-input');
+        const unitSelect = document.getElementById('new-auth-unit-select');
+        if (!emailInput || !unitSelect) return;
+
+        const cleanEmail = String(emailInput.value || '').trim().toLowerCase();
+        const chosenUnit = UNIT_CODES.includes(unitSelect.value) ? unitSelect.value : 'ALAR1';
+
+        if (!cleanEmail || !cleanEmail.includes('@')) {
+          showToast('Escribe un correo electrónico válido.', 'error');
+          return;
+        }
+
+        const existingIdx = state.authorizedEntries.findIndex(
+          (item) => String(item.email).trim().toLowerCase() === cleanEmail
+        );
+
+        if (existingIdx >= 0) {
+          state.authorizedEntries[existingIdx].unit = chosenUnit;
+          showToast(`Actualizado: ${cleanEmail} asignado a ${chosenUnit}.`, 'success');
+        } else {
+          state.authorizedEntries.push({ email: cleanEmail, unit: chosenUnit });
+          showToast(`Agregado: ${cleanEmail} asignado a ${chosenUnit}.`, 'success');
+        }
+
+        emailInput.value = '';
+        saveAllowlistToStorage();
+        renderAuthorizedEntriesList();
+      }
+
+      // =======================================================================
+      // 8. RENDERIZADO DE FORMULARIO
+      // =======================================================================
+      function populateHourSelect(selectedHour) {
+        const selectEl = document.getElementById('report-hour');
+        if (!selectEl) return;
+        selectEl.innerHTML = HOUR_OPTIONS.map(
+          (hr) => `<option value="${escapeHtml(hr)}">${escapeHtml(hr)}</option>`
+        ).join('');
+        selectEl.value = HOUR_OPTIONS.includes(selectedHour) ? selectedHour : HOUR_OPTIONS[0];
+      }
+
+      function refreshAutomaticRamCodeInForm() {
+        const dateInput = document.getElementById('report-date');
+        const unitSelect = document.getElementById('unit-reporting');
+        const codeInput = document.getElementById('ram-code');
+        if (!dateInput || !unitSelect || !codeInput) return;
+
+        if (!dateInput.value.trim()) {
+          dateInput.value = getSystemDateFormatted();
+        }
+        const nextCode = generateNextRamCode(state.reports.length, dateInput.value.trim(), unitSelect.value);
+        state.form.ramCode = nextCode;
+        codeInput.value = nextCode;
+      }
+
+      function recalculateAvailablePersonnel() {
+        const totalEl = document.getElementById('pers-total');
+        const discEl = document.getElementById('pers-discounts');
+        const availEl = document.getElementById('pers-available');
+        if (!totalEl || !discEl || !availEl) return;
+
+        const hasTotal = totalEl.value.trim() !== '';
+        const hasDisc = discEl.value.trim() !== '';
+        if (!hasTotal && !hasDisc) return;
+
+        const total = parseNumericValue(totalEl.value);
+        const disc = parseNumericValue(discEl.value);
+        const computed = Math.max(0, total - disc);
+        availEl.value = String(computed);
+        state.form.availablePersonnel = String(computed);
+      }
+
+      function renderFormFromState() {
+        const f = state.form;
+        const caption = document.getElementById('active-user-caption');
+        if (caption && state.session) {
+          const wsLabel = state.workspaceWebAppUrl
+            ? 'Google Workspace conectado'
+            : 'Respaldo local activo';
+          caption.textContent = `Correo autorizado: ${state.session.email} · ${wsLabel}`;
+        }
+
+        populateHourSelect(f.reportHour || '08:00 hrs');
+
+        document.getElementById('report-title-header').value = f.reportTitleHeader || 'REPORTE DE ACCIONES MILITARES(RAM)';
+        const stageSelect = document.getElementById('report-stage-type');
+        stageSelect.value = ['PRELIMINAR', 'AVANCE', 'FINAL'].includes(f.reportStageType) ? f.reportStageType : 'PRELIMINAR';
+
+        const unitSelect = document.getElementById('unit-reporting');
+        unitSelect.value = UNIT_CODES.includes(f.unitReporting) ? f.unitReporting : 'ALAR1';
+
+        const dateVal = (f.reportDate || '').trim() || getSystemDateFormatted();
+        document.getElementById('report-date').value = dateVal;
+        document.getElementById('report-hour').value = HOUR_OPTIONS.includes(f.reportHour) ? f.reportHour : '08:00 hrs';
+
+        const autoCode = generateNextRamCode(state.reports.length, dateVal, unitSelect.value);
+        f.ramCode = autoCode;
+        document.getElementById('ram-code').value = autoCode;
+
+        document.getElementById('summary-intro').value = f.summaryIntro || '';
+        document.getElementById('detailed-description').value = f.detailedDescription || '';
+        document.getElementById('facts-free').value = f.facts || '';
+        document.getElementById('loc-region').value = f.region || '';
+        document.getElementById('loc-province').value = f.province || '';
+        document.getElementById('loc-district').value = f.district || '';
+        document.getElementById('loc-reference').value = f.reference || '';
+        document.getElementById('damages-free').value = f.damages || '';
+        document.getElementById('pers-total').value = f.totalPersonnel ?? '';
+        document.getElementById('pers-discounts').value = f.discounts ?? '';
+        document.getElementById('pers-available').value = f.availablePersonnel ?? '';
+        document.getElementById('actions-chronology').value = f.actionsChronology || '';
+        document.getElementById('officer-role').value = f.officerRole || '';
+        document.getElementById('officer-rank').value = f.officerRank || '';
+        document.getElementById('officer-fullname').value = f.officerFullName || '';
+        document.getElementById('officer-nsa').value = f.officerNsa || '';
+
+        renderPhotoPreviews();
+      }
+
+      function renderPhotoPreviews() {
+        const listEl = document.getElementById('photo-preview-list');
+        const badgeEl = document.getElementById('photos-counter-badge');
+        if (!listEl || !badgeEl) return;
+
+        const photos = state.form.photos || [];
+        badgeEl.textContent = `${photos.length} ${photos.length === 1 ? 'foto adjunta' : 'fotos adjuntas'}`;
+
+        if (!photos.length) {
+          listEl.innerHTML = `
+            <div class="sm:col-span-2 rounded-xl border border-dashed border-slate-300 p-4 text-center text-xs text-slate-500">
+              Sin fotos adjuntas (opcional).
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = photos
+          .map((photo, idx) => `
+            <div class="rounded-xl border border-slate-200 bg-slate-50 p-3 flex flex-col gap-2.5">
+              <div class="aspect-video w-full rounded-lg overflow-hidden bg-slate-200 border border-slate-300">
+                <img
+                  src="${escapeHtml(photo.src)}"
+                  alt="${escapeHtml(photo.caption || 'Foto del reporte RAM')}"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <div class="flex items-center gap-2">
+                <input
+                  type="text"
+                  data-idx="${idx}"
+                  value="${escapeHtml(photo.caption || '')}"
+                  placeholder="Pie de foto (opcional)..."
+                  class="photo-caption-input flex-1 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs text-slate-800"
+                />
+                <button
+                  type="button"
+                  data-remove="${idx}"
+                  class="remove-photo-btn rounded-lg border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold px-2.5 py-1.5 shrink-0"
+                >
+                  Quitar
+                </button>
+              </div>
+            </div>
+          `)
+          .join('');
+
+        listEl.querySelectorAll('.photo-caption-input').forEach((input) => {
+          input.addEventListener('input', () => {
+            const idx = Number(input.dataset.idx);
+            if (state.form.photos[idx]) {
+              state.form.photos[idx].caption = input.value;
+            }
+          });
+        });
+
+        listEl.querySelectorAll('.remove-photo-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.remove);
+            state.form.photos.splice(idx, 1);
+            renderPhotoPreviews();
+          });
+        });
+      }
+
+      function handleFilesInput(fileList) {
+        if (!fileList || !fileList.length) return;
+        Array.from(fileList).forEach((file) => {
+          if (!file.type.startsWith('image/')) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            if (typeof ev.target?.result === 'string') {
+              state.form.photos.push({
+                id: 'photo-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+                src: ev.target.result,
+                caption: ''
+              });
+              renderPhotoPreviews();
+              showToast(`Foto "${file.name}" agregada (pie de foto opcional).`, 'success');
+            }
+          };
+          reader.onerror = () => {
+            showToast(`No se pudo cargar "${file.name}".`, 'error');
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      function collectFormFromDom() {
+        const dateVal = document.getElementById('report-date').value.trim() || getSystemDateFormatted();
+        const unitVal = document.getElementById('unit-reporting').value;
+        const autoCode = generateNextRamCode(state.reports.length, dateVal, unitVal);
+
+        state.form.reportTitleHeader = document.getElementById('report-title-header').value.trim() || 'REPORTE DE ACCIONES MILITARES(RAM)';
+        state.form.reportStageType = document.getElementById('report-stage-type').value;
+        state.form.unitReporting = unitVal;
+        state.form.unit = unitVal;
+        state.form.reportDate = dateVal;
+        state.form.reportHour = document.getElementById('report-hour').value;
+        state.form.ramCode = autoCode;
+        state.form.summaryIntro = document.getElementById('summary-intro').value;
+        state.form.detailedDescription = document.getElementById('detailed-description').value;
+        state.form.facts = document.getElementById('facts-free').value;
+        state.form.region = document.getElementById('loc-region').value;
+        state.form.province = document.getElementById('loc-province').value;
+        state.form.district = document.getElementById('loc-district').value;
+        state.form.reference = document.getElementById('loc-reference').value;
+        state.form.damages = document.getElementById('damages-free').value;
+        state.form.totalPersonnel = document.getElementById('pers-total').value;
+        state.form.discounts = document.getElementById('pers-discounts').value;
+        state.form.availablePersonnel = document.getElementById('pers-available').value;
+        state.form.actionsChronology = document.getElementById('actions-chronology').value;
+        state.form.officerRole = document.getElementById('officer-role').value;
+        state.form.officerRank = document.getElementById('officer-rank').value;
+        state.form.officerFullName = document.getElementById('officer-fullname').value;
+        state.form.officerNsa = document.getElementById('officer-nsa').value;
+      }
+
+      // =======================================================================
+      // 9. GOOGLE WORKSPACE SYNC (ENVÍO doPost Y CONSULTA doGet)
+      // =======================================================================
+      async function postReportToWorkspace(reportObj) {
+        const url = String(state.workspaceWebAppUrl || '').trim();
+        if (!url) return;
+        try {
+          await fetch(url, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(reportObj)
+          });
+          showToast('Enviado a Google Workspace (Sheets + Drive).', 'success');
+        } catch (err) {
+          showToast('Guardado localmente; no se pudo contactar con Google Workspace.', 'error');
+        }
+      }
+
+      async function syncReportsFromWorkspace() {
+        const url = String(state.workspaceWebAppUrl || '').trim();
+        if (!url) {
+          showToast('Configura primero la URL del Web App en el botón "Google Workspace".', 'info');
+          return;
+        }
+        if (!state.session) return;
+
+        try {
+          const sep = url.includes('?') ? '&' : '?';
+          const endpoint = `${url}${sep}email=${encodeURIComponent(state.session.email)}`;
+          const res = await fetch(endpoint);
+          const data = await res.json();
+
+          if (!data || !data.ok || !Array.isArray(data.reports)) {
+            showToast(data?.error || 'Respuesta inválida de Google Workspace.', 'error');
+            return;
+          }
+
+          const existingIds = new Set(state.reports.map((r) => r.id));
+          let added = 0;
+          data.reports.forEach((remoteRep) => {
+            if (remoteRep && remoteRep.id && !existingIds.has(remoteRep.id)) {
+              state.reports.push(remoteRep);
+              existingIds.add(remoteRep.id);
+              added += 1;
+            }
+          });
+
+          saveReportsToStorage();
+          updateNavCounter();
+          renderCentralizedView();
+          renderConsolidatedView();
+          showToast(`Sincronización completa (${added} reportes nuevos desde Google Sheets).`, 'success');
+        } catch (err) {
+          showToast('Error al sincronizar con Google Workspace. Verifica permisos y despliegue.', 'error');
+        }
+      }
+
+      async function handleFormSubmit(event) {
+        event.preventDefault();
+        if (!state.session || !isEmailAuthorized(state.session.email)) {
+          showToast('Acceso restringido: inicia sesión con un correo autorizado.', 'error');
+          return;
+        }
+
+        collectFormFromDom();
+        const f = state.form;
+        const unitTag = inferUnitTag(f);
+
+        const reportObj = {
+          id: 'rep-' + unitTag.toLowerCase() + '-' + Date.now(),
+          unit: unitTag,
+          submittedByEmail: state.session.email,
+          reportTitleHeader: f.reportTitleHeader,
+          reportStageType: f.reportStageType,
+          unitReporting: unitTag,
+          reportDate: f.reportDate,
+          reportHour: f.reportHour,
+          ramCode: f.ramCode,
+          summaryIntro: f.summaryIntro,
+          detailedDescription: f.detailedDescription,
+          facts: f.facts,
+          region: f.region,
+          province: f.province,
+          district: f.district,
+          reference: f.reference,
+          damages: f.damages,
+          totalPersonnel: f.totalPersonnel,
+          discounts: f.discounts,
+          availablePersonnel: f.availablePersonnel,
+          actionsChronology: f.actionsChronology,
+          photos: (f.photos || []).map((p) => ({ ...p })),
+          officerRole: f.officerRole,
+          officerRank: f.officerRank,
+          officerFullName: f.officerFullName,
+          officerNsa: f.officerNsa
+        };
+
+        state.reports.unshift(reportObj);
+        saveReportsToStorage();
+        updateNavCounter();
+        showToast(`Reporte ${reportObj.ramCode} guardado y centralizado.`, 'success');
+
+        await postReportToWorkspace(reportObj);
+
+        state.form = createEmptyFormState(state.reports.length, unitTag);
+        renderFormFromState();
+
+        state.centralizedFilter = 'TODAS';
+        setActiveTab('centralizados');
+      }
+
+      function clearForm() {
+        const currentUnit = state.session?.unit || 'ALAR1';
+        state.form = createEmptyFormState(state.reports.length, currentUnit);
+        renderFormFromState();
+        showToast('Campos limpiados con código correlativo actualizado.', 'info');
+      }
+
+      function deleteReportById(reportId) {
+        const beforeCount = state.reports.length;
+        state.reports = state.reports.filter((r) => r.id !== reportId);
+        if (Array.isArray(state.selectedReportIds)) {
+          state.selectedReportIds = state.selectedReportIds.filter((id) => id !== reportId);
+        }
+        if (state.reports.length !== beforeCount) {
+          saveReportsToStorage();
+          updateNavCounter();
+          refreshAutomaticRamCodeInForm();
+          renderCentralizedView();
+          renderConsolidatedView();
+          showToast('Reporte eliminado de la lista local.', 'info');
+        }
+      }
+
+      // =======================================================================
+      // 10. CENTRALIZACIÓN, BÚSQUEDA, VISTA PREVIA Y REPORTE GENERAL PDF
+      // =======================================================================
+      function updateNavCounter() {
+        const badge = document.getElementById('nav-count-badge');
+        if (badge) badge.textContent = String(state.reports.length);
+      }
+
+      function getFilteredReports(unitFilter, searchQuery = '') {
+        const q = String(searchQuery || '').trim().toLowerCase();
+        return state.reports.filter((rep) => {
+          const matchesUnit = !unitFilter || unitFilter === 'TODAS' || inferUnitTag(rep) === unitFilter;
+          if (!matchesUnit) return false;
+          if (!q) return true;
+          const haystack = [
+            rep.unitReporting,
+            rep.reportTitleHeader,
+            rep.reportStageType,
+            rep.ramCode,
+            rep.reportDate,
+            rep.reportHour,
+            rep.summaryIntro,
+            rep.detailedDescription,
+            rep.region,
+            rep.province,
+            rep.district,
+            rep.reference,
+            rep.facts,
+            rep.damages,
+            rep.actionsChronology,
+            rep.officerFullName,
+            rep.officerNsa
+          ]
+            .join(' ')
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+      }
+
+      function renderFilterButtons(containerId, activeUnit, onPick) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+
+        const units = ['TODAS', ...UNIT_CODES];
+        container.innerHTML = units
+          .map((code) => {
+            const active = activeUnit === code;
+            const count = code === 'TODAS'
+              ? state.reports.length
+              : state.reports.filter((r) => inferUnitTag(r) === code).length;
+            return `
+              <button
+                type="button"
+                data-unit="${escapeHtml(code)}"
+                class="rounded-xl px-3.5 py-2 text-xs font-bold border transition flex items-center gap-1.5 ${
+                  active
+                    ? 'bg-slate-900 text-white border-slate-900'
+                    : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-300'
+                }"
+              >
+                <span>${escapeHtml(code)}</span>
+                <span class="px-1.5 py-0.2 rounded-full text-[10px] ${
+                  active ? 'bg-sky-500 text-white' : 'bg-slate-100 text-slate-600'
+                }">${count}</span>
+              </button>
+            `;
+          })
+          .join('');
+
+        container.querySelectorAll('button[data-unit]').forEach((btn) => {
+          btn.addEventListener('click', () => onPick(btn.dataset.unit));
+        });
+      }
+
+      function renderCentralizedView() {
+        renderFilterButtons('centralized-unit-filters', state.centralizedFilter, (unitCode) => {
+          state.centralizedFilter = unitCode;
+          renderCentralizedView();
+        });
+
+        const searchInput = document.getElementById('centralized-search-input');
+        if (searchInput && searchInput.value !== state.centralizedSearch) {
+          searchInput.value = state.centralizedSearch;
+        }
+
+        const listEl = document.getElementById('centralized-reports-list');
+        if (!listEl) return;
+
+        const items = getFilteredReports(state.centralizedFilter, state.centralizedSearch);
+        if (!items.length) {
+          listEl.innerHTML = `
+            <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center text-sm text-slate-500">
+              No hay reportes registrados en la lista local todavía.
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = items
+          .map((rep) => {
+            const tag = inferUnitTag(rep);
+            const cfg = UNITS_CONFIG[tag] || UNITS_CONFIG.ALAR1;
+            const photoCount = Array.isArray(rep.photos) ? rep.photos.length : 0;
+            const whenText = [rep.reportDate, rep.reportHour].filter(Boolean).join(' · ');
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg border ${cfg.badgeClass}">
+                      ${escapeHtml(tag)}
+                    </span>
+                    ${rep.reportStageType ? `<span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-100 text-slate-800">${escapeHtml(rep.reportStageType)}</span>` : ''}
+                    ${whenText ? `<span class="text-xs text-slate-500 font-medium">${escapeHtml(whenText)}</span>` : ''}
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <button
+                      type="button"
+                      data-id="${escapeHtml(rep.id)}"
+                      class="view-report-btn rounded-xl border border-slate-300 bg-slate-50 hover:bg-slate-100 text-slate-800 text-xs font-bold px-3.5 py-2 transition"
+                    >
+                      Vista previa
+                    </button>
+                    <button
+                      type="button"
+                      data-delete-id="${escapeHtml(rep.id)}"
+                      class="delete-report-btn rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold px-3 py-2 transition"
+                    >
+                      Eliminar
+                    </button>
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900 leading-snug">
+                    ${escapeHtml(rep.summaryIntro || rep.reportTitleHeader || 'REPORTE DE ACCIONES MILITARES(RAM)')}
+                  </h3>
+                  <p class="text-xs font-medium text-sky-800 mt-1">
+                    ${escapeHtml([rep.region, rep.province, rep.district, rep.reference].filter(Boolean).join(' · '))}
+                  </p>
+                  ${rep.ramCode ? `<p class="text-[11px] font-mono text-slate-600 mt-0.5 break-all">${escapeHtml(rep.ramCode)}</p>` : ''}
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-slate-100 text-xs">
+                  <div class="bg-slate-50 rounded-lg p-2">
+                    <span class="text-slate-500 block text-[11px]">Efectivos</span>
+                    <span class="font-bold text-slate-900">${escapeHtml(rep.totalPersonnel || '0')}</span>
+                  </div>
+                  <div class="bg-slate-50 rounded-lg p-2">
+                    <span class="text-slate-500 block text-[11px]">Descuentos</span>
+                    <span class="font-bold text-slate-900">${escapeHtml(rep.discounts || '0')}</span>
+                  </div>
+                  <div class="bg-slate-50 rounded-lg p-2">
+                    <span class="text-slate-500 block text-[11px]">Disponibles</span>
+                    <span class="font-bold text-slate-900">${escapeHtml(rep.availablePersonnel || '0')}</span>
+                  </div>
+                  <div class="bg-slate-50 rounded-lg p-2">
+                    <span class="text-slate-500 block text-[11px]">Fotos</span>
+                    <span class="font-bold text-slate-900">${photoCount}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        listEl.querySelectorAll('.view-report-btn').forEach((btn) => {
+          btn.addEventListener('click', () => openReportPreviewModal(btn.dataset.id));
+        });
+
+        listEl.querySelectorAll('.delete-report-btn').forEach((btn) => {
+          btn.addEventListener('click', () => deleteReportById(btn.dataset.deleteId));
+        });
+      }
+
+      function buildSingleReportHtml(rep) {
+        const tag = inferUnitTag(rep);
+        const photos = Array.isArray(rep.photos) ? rep.photos : [];
+        const photosBlock = photos.length
+          ? `
+            <div class="space-y-2">
+              <h5 class="font-bold text-slate-900 text-xs uppercase tracking-wider">5. FOTOS</h5>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${photos.map((p) => `
+                  <figure class="border border-slate-200 rounded-xl overflow-hidden bg-slate-50 print-break-inside-avoid">
+                    <img
+                      src="${escapeHtml(p.src)}"
+                      alt="${escapeHtml(p.caption || 'Foto del reporte RAM')}"
+                      class="w-full h-44 object-cover"
+                    />
+                    ${p.caption ? `<figcaption class="p-2 text-xs text-slate-700 font-medium">${escapeHtml(p.caption)}</figcaption>` : ''}
+                  </figure>
+                `).join('')}
+              </div>
+            </div>
+          `
+          : '';
+
+        const signatureLine = [rep.officerRank, rep.officerFullName, rep.officerNsa ? `NSA ${rep.officerNsa}` : '']
+          .filter(Boolean)
+          .join(' ');
+
+        return `
+          <div class="space-y-3.5 text-xs sm:text-sm text-slate-800">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div><span class="text-slate-500">Título:</span> <strong>${escapeHtml(rep.reportTitleHeader || 'REPORTE DE ACCIONES MILITARES(RAM)')}</strong></div>
+              <div><span class="text-slate-500">Tipo o etapa:</span> <strong>${escapeHtml(rep.reportStageType || '')}</strong></div>
+              <div><span class="text-slate-500">Unidad que reporta:</span> <strong>${escapeHtml(tag)}</strong></div>
+              <div><span class="text-slate-500">Fecha y hora:</span> <strong>${escapeHtml([rep.reportDate, rep.reportHour].filter(Boolean).join(' · '))}</strong></div>
+              <div class="sm:col-span-2"><span class="text-slate-500">Código RAM:</span> <strong class="font-mono break-all">${escapeHtml(rep.ramCode || '')}</strong></div>
+            </div>
+
+            ${rep.summaryIntro ? `
+              <div>
+                <h5 class="font-bold text-slate-900">Resumen / Introducción</h5>
+                <p class="mt-1 whitespace-pre-line leading-relaxed">${escapeHtml(rep.summaryIntro)}</p>
+              </div>
+            ` : ''}
+
+            ${rep.detailedDescription ? `
+              <div>
+                <h5 class="font-bold text-slate-900">Descripción detallada</h5>
+                <p class="mt-1 whitespace-pre-line leading-relaxed">${escapeHtml(rep.detailedDescription)}</p>
+              </div>
+            ` : ''}
+
+            <div>
+              <h5 class="font-bold text-slate-900">1. HECHOS</h5>
+              <p class="mt-1 whitespace-pre-line leading-relaxed">${escapeHtml(rep.facts || '')}</p>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-slate-900">2. UBICACIÓN</h5>
+              <p class="mt-1">
+                <strong>Región:</strong> ${escapeHtml(rep.region || '')} ·
+                <strong>Provincia:</strong> ${escapeHtml(rep.province || '')} ·
+                <strong>Distrito:</strong> ${escapeHtml(rep.district || '')}
+              </p>
+              ${rep.reference ? `<p class="mt-0.5"><strong>Lugar / Sector / Referencia exacta:</strong> ${escapeHtml(rep.reference)}</p>` : ''}
+            </div>
+
+            <div>
+              <h5 class="font-bold text-slate-900">3. EVALUACIÓN DE DAÑOS Y NECESIDADES</h5>
+              <p class="mt-1 whitespace-pre-line leading-relaxed">${escapeHtml(rep.damages || '')}</p>
+            </div>
+
+            <div>
+              <h5 class="font-bold text-slate-900">4. ACCIONES REALIZADAS Y CRONOLOGÍA</h5>
+              <div class="flex flex-wrap gap-4 my-2 text-xs font-bold bg-slate-100 px-3 py-2 rounded-lg">
+                <span>EFECTIVOS: ${escapeHtml(rep.totalPersonnel || '0')}</span>
+                <span>DESCUENTOS: ${escapeHtml(rep.discounts || '0')}</span>
+                <span>DISPONIBLES: ${escapeHtml(rep.availablePersonnel || '0')}</span>
+              </div>
+              <p class="whitespace-pre-line leading-relaxed">${escapeHtml(rep.actionsChronology || '')}</p>
+            </div>
+
+            ${photosBlock}
+
+            <div class="pt-3 border-t border-slate-200 text-xs">
+              ${rep.officerRole ? `<p class="font-bold uppercase text-slate-900">${escapeHtml(rep.officerRole)}</p>` : ''}
+              ${signatureLine ? `<p class="font-semibold text-slate-700 mt-0.5">${escapeHtml(signatureLine)}</p>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      function openReportPreviewModal(reportId) {
+        const rep = state.reports.find((r) => r.id === reportId);
+        if (!rep) return;
+
+        const tag = inferUnitTag(rep);
+        document.getElementById('modal-subtitle').textContent = `${tag} · ${[rep.reportDate, rep.reportHour].filter(Boolean).join(' · ')}`;
+        document.getElementById('modal-title').textContent = rep.summaryIntro || rep.reportTitleHeader || 'REPORTE DE ACCIONES MILITARES(RAM)';
+        document.getElementById('modal-body').innerHTML = buildSingleReportHtml(rep);
+        document.getElementById('report-detail-modal').classList.remove('hidden');
+      }
+
+      function closeReportPreviewModal() {
+        document.getElementById('report-detail-modal').classList.add('hidden');
+      }
+
+      function getConsolidadoActiveItems() {
+        const unitFiltered = getFilteredReports(state.consolidadoFilter, '');
+        if (!Array.isArray(state.selectedReportIds)) {
+          return unitFiltered;
+        }
+        const selectedSet = new Set(state.selectedReportIds);
+        return unitFiltered.filter((r) => selectedSet.has(r.id));
+      }
+
+      function renderConsolidatedView() {
+        renderFilterButtons('consolidado-unit-filters', state.consolidadoFilter, (unitCode) => {
+          state.consolidadoFilter = unitCode;
+          renderConsolidatedView();
+        });
+
+        const unitPool = getFilteredReports(state.consolidadoFilter, '');
+        const items = getConsolidadoActiveItems();
+        const docEl = document.getElementById('consolidated-document');
+        const capEl = document.getElementById('consolidado-summary-caption');
+        if (!docEl) return;
+
+        let totalEff = 0;
+        let totalDisc = 0;
+        let totalAvail = 0;
+        const unitSet = new Set();
+
+        items.forEach((r) => {
+          totalEff += parseNumericValue(r.totalPersonnel);
+          totalDisc += parseNumericValue(r.discounts);
+          totalAvail += parseNumericValue(r.availablePersonnel);
+          unitSet.add(inferUnitTag(r));
+        });
+
+        if (capEl) {
+          capEl.textContent = `${items.length} de ${unitPool.length} reportes incluidos · ${unitSet.size} ${unitSet.size === 1 ? 'unidad' : 'unidades'}`;
+        }
+
+        const tableRows = UNIT_CODES
+          .map((uCode) => {
+            const uItems = items.filter((r) => inferUnitTag(r) === uCode);
+            const eff = uItems.reduce((acc, r) => acc + parseNumericValue(r.totalPersonnel), 0);
+            const disc = uItems.reduce((acc, r) => acc + parseNumericValue(r.discounts), 0);
+            const avail = uItems.reduce((acc, r) => acc + parseNumericValue(r.availablePersonnel), 0);
+            return `
+              <tr class="border-b border-slate-200">
+                <td class="py-2 px-3 font-bold text-slate-900">${escapeHtml(uCode)}</td>
+                <td class="py-2 px-3 text-center font-semibold">${uItems.length}</td>
+                <td class="py-2 px-3 text-center">${eff}</td>
+                <td class="py-2 px-3 text-center">${disc}</td>
+                <td class="py-2 px-3 text-center font-bold text-slate-900">${avail}</td>
+              </tr>
+            `;
+          })
+          .join('');
+
+        const selectedSet = Array.isArray(state.selectedReportIds)
+          ? new Set(state.selectedReportIds)
+          : new Set(unitPool.map((r) => r.id));
+
+        const reportsHtml = unitPool.length
+          ? unitPool
+              .map((rep, idx) => {
+                const isChecked = selectedSet.has(rep.id);
+                const tag = inferUnitTag(rep);
+                return `
+                  <section class="print-break-inside-avoid border border-slate-200 rounded-xl p-4 sm:p-5 space-y-3 ${idx > 0 ? 'mt-5' : ''} ${!isChecked ? 'opacity-50' : ''}">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                      <label class="no-print flex items-center gap-2 cursor-pointer text-xs font-bold text-slate-800">
+                        <input
+                          type="checkbox"
+                          data-report-id="${escapeHtml(rep.id)}"
+                          class="consolidado-item-checkbox w-4 h-4 rounded border-slate-400 text-sky-700"
+                          ${isChecked ? 'checked' : ''}
+                        />
+                        <span>Incluir en PDF</span>
+                      </label>
+                      <div>
+                        <span class="text-xs font-extrabold uppercase text-sky-800">
+                          Reporte #${idx + 1} · ${escapeHtml(tag)} · ${escapeHtml(rep.reportStageType || '')}
+                        </span>
+                        <h4 class="text-sm sm:text-base font-bold text-slate-900 mt-0.5">
+                          ${escapeHtml(rep.summaryIntro || rep.reportTitleHeader || 'REPORTE DE ACCIONES MILITARES(RAM)')}
+                        </h4>
+                      </div>
+                      <span class="text-xs font-bold px-2.5 py-1 rounded bg-slate-100 text-slate-800">
+                        ${escapeHtml([rep.reportDate, rep.reportHour].filter(Boolean).join(' · '))}
+                      </span>
+                    </div>
+                    ${buildSingleReportHtml(rep)}
+                  </section>
+                `;
+              })
+              .join('')
+          : `<p class="text-sm text-slate-500 py-6 text-center">No hay reportes para mostrar en el consolidado.</p>`;
+
+        docEl.innerHTML = `
+          <div class="border-b-2 border-slate-900 pb-4 flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-600">
+                REPORTE DE ACCIONES MILITARES(RAM)
+              </p>
+              <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 mt-0.5">
+                REPORTE GENERAL — ALAR1 · GRUP7 · GRU11 · GRUP6 · AGTUM
+              </h3>
+            </div>
+            <div class="text-xs text-slate-600">
+              <div><strong>Unidad filtrada:</strong> ${escapeHtml(state.consolidadoFilter)}</div>
+              <div><strong>Emitido por:</strong> ${escapeHtml(state.session?.email || '')}</div>
+            </div>
+          </div>
+
+          <div class="print-break-inside-avoid space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Cuadro consolidado por unidad
+            </h4>
+            <div class="overflow-x-auto border border-slate-200 rounded-xl">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead class="bg-slate-100 text-slate-800 border-b border-slate-200">
+                  <tr>
+                    <th class="py-2 px-3 font-bold">Unidad</th>
+                    <th class="py-2 px-3 font-bold text-center">Reportes</th>
+                    <th class="py-2 px-3 font-bold text-center">Efectivos</th>
+                    <th class="py-2 px-3 font-bold text-center">Descuentos</th>
+                    <th class="py-2 px-3 font-bold text-center">Disponibles</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${tableRows}
+                </tbody>
+                <tfoot class="bg-slate-900 text-white font-bold">
+                  <tr>
+                    <td class="py-2 px-3">TOTAL GENERAL</td>
+                    <td class="py-2 px-3 text-center">${items.length}</td>
+                    <td class="py-2 px-3 text-center">${totalEff}</td>
+                    <td class="py-2 px-3 text-center">${totalDisc}</td>
+                    <td class="py-2 px-3 text-center">${totalAvail}</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-700">
+              Reportes detallados
+            </h4>
+            ${reportsHtml}
+          </div>
+        `;
+
+        docEl.querySelectorAll('.consolidado-item-checkbox').forEach((chk) => {
+          chk.addEventListener('change', () => {
+            const currentSelected = Array.isArray(state.selectedReportIds)
+              ? new Set(state.selectedReportIds)
+              : new Set(state.reports.map((r) => r.id));
+
+            if (chk.checked) {
+              currentSelected.add(chk.dataset.reportId);
+            } else {
+              currentSelected.delete(chk.dataset.reportId);
+            }
+            state.selectedReportIds = Array.from(currentSelected);
+            renderConsolidatedView();
+          });
+        });
+      }
+
+      async function downloadConsolidatedPdf() {
+        renderConsolidatedView();
+        const element = document.getElementById('consolidated-document');
+        if (!element) return;
+
+        const fileName = `Reporte_General_RAM_${state.consolidadoFilter}_${getSystemDateFormatted()}.pdf`;
+
+        if (typeof window.html2pdf === 'function') {
+          try {
+            showToast('Generando PDF descargable...', 'info');
+            await window.html2pdf()
+              .set({
+                margin: [8, 8, 8, 8],
+                filename: fileName,
+                image: { type: 'jpeg', quality: 0.95 },
+                html2canvas: { scale: 2, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+                pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+              })
+              .from(element)
+              .save();
+            showToast(`PDF descargado: ${fileName}`, 'success');
+            return;
+          } catch (err) {
+            showToast('Abriendo vista de impresión / guardar como PDF...', 'info');
+          }
+        }
+
+        window.print();
+      }
+
+      // =======================================================================
+      // 11. MODAL GOOGLE WORKSPACE
+      // =======================================================================
+      function openWorkspaceModal() {
+        document.getElementById('workspace-webapp-url').value = state.workspaceWebAppUrl || '';
+        document.getElementById('apps-script-code-block').textContent = APPS_SCRIPT_FULL_CODE;
+        const cap = document.getElementById('workspace-status-caption');
+        cap.textContent = state.workspaceWebAppUrl
+          ? `URL configurada: ${state.workspaceWebAppUrl}`
+          : 'Aún no hay una URL de Google Apps Script guardada.';
+        document.getElementById('workspace-modal').classList.remove('hidden');
+      }
+
+      function closeWorkspaceModal() {
+        document.getElementById('workspace-modal').classList.add('hidden');
+      }
+
+      function copyAppsScriptCode() {
+        const ta = document.createElement('textarea');
+        ta.value = APPS_SCRIPT_FULL_CODE;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Código completo de Google Apps Script copiado.', 'success');
+        } catch (err) {
+          showToast('Selecciona el código y cópialo manualmente.', 'info');
+        } finally {
+          ta.remove();
+        }
+      }
+
+      // =======================================================================
+      // 12. REGISTRO DE EVENTOS E INICIALIZACIÓN
+      // =======================================================================
+      function bindEvents() {
+        document.getElementById('login-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const emailVal = document.getElementById('login-email-input').value;
+          const unitVal = document.getElementById('login-unit-select').value;
+          authenticateEmail(emailVal, unitVal);
+        });
+
+        document.getElementById('btn-add-auth-email').addEventListener('click', addIndividualAuthorizedEntry);
+
+        document.getElementById('new-auth-email-input').addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            addIndividualAuthorizedEntry();
+          }
+        });
+
+        document.querySelectorAll('.tab-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setActiveTab(btn.dataset.tab));
+        });
+
+        document.getElementById('unit-reporting').addEventListener('change', refreshAutomaticRamCodeInForm);
+        document.getElementById('report-date').addEventListener('input', refreshAutomaticRamCodeInForm);
+
+        document.getElementById('pers-total').addEventListener('input', recalculateAvailablePersonnel);
+        document.getElementById('pers-discounts').addEventListener('input', recalculateAvailablePersonnel);
+
+        document.getElementById('photo-file-input').addEventListener('change', (e) => {
+          handleFilesInput(e.target.files);
+          e.target.value = '';
+        });
+
+        document.getElementById('btn-open-workspace-modal').addEventListener('click', openWorkspaceModal);
+        document.getElementById('btn-close-workspace-modal').addEventListener('click', closeWorkspaceModal);
+        document.getElementById('workspace-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'workspace-modal') closeWorkspaceModal();
+        });
+
+        document.getElementById('btn-save-workspace-url').addEventListener('click', () => {
+          const url = document.getElementById('workspace-webapp-url').value.trim();
+          state.workspaceWebAppUrl = url;
+          try {
+            localStorage.setItem(STORAGE_KEYS.WORKSPACE_URL, url);
+          } catch (err) {
+            // Ignorar error de almacenamiento
+          }
+          renderFormFromState();
+          openWorkspaceModal();
+          showToast(url ? 'URL de Google Workspace guardada.' : 'URL de Google Workspace borrada.', 'success');
+        });
+
+        document.getElementById('btn-copy-apps-script').addEventListener('click', copyAppsScriptCode);
+
+        document.getElementById('btn-reset-form').addEventListener('click', clearForm);
+        document.getElementById('ram-form').addEventListener('submit', handleFormSubmit);
+
+        document.getElementById('centralized-search-input').addEventListener('input', (e) => {
+          state.centralizedSearch = e.target.value;
+          renderCentralizedView();
+        });
+
+        document.getElementById('btn-sync-workspace').addEventListener('click', syncReportsFromWorkspace);
+        document.getElementById('btn-go-consolidado').addEventListener('click', () => setActiveTab('consolidado'));
+        document.getElementById('btn-clear-reports').addEventListener('click', () => {
+          state.reports = [];
+          state.selectedReportIds = null;
+          saveReportsToStorage();
+          updateNavCounter();
+          refreshAutomaticRamCodeInForm();
+          renderCentralizedView();
+          renderConsolidatedView();
+          showToast('Lista local de reportes vaciada.', 'info');
+        });
+
+        document.getElementById('btn-select-all-consolidado').addEventListener('click', () => {
+          state.selectedReportIds = state.reports.map((r) => r.id);
+          renderConsolidatedView();
+        });
+
+        document.getElementById('btn-clear-selection-consolidado').addEventListener('click', () => {
+          state.selectedReportIds = [];
+          renderConsolidatedView();
+        });
+
+        document.getElementById('btn-download-pdf').addEventListener('click', downloadConsolidatedPdf);
+        document.getElementById('btn-print-pdf').addEventListener('click', () => {
+          renderConsolidatedView();
+          window.print();
+        });
+
+        document.getElementById('btn-close-modal').addEventListener('click', closeReportPreviewModal);
+        document.getElementById('report-detail-modal').addEventListener('click', (e) => {
+          if (e.target.id === 'report-detail-modal') closeReportPreviewModal();
+        });
+      }
+
+      function renderAll() {
+        updateNavCounter();
+        renderSessionBadge();
+        renderAuthorizedEntriesList();
+        renderTabsVisibility();
+        if (state.session) {
+          renderFormFromState();
+          renderCentralizedView();
+          renderConsolidatedView();
+        }
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        loadStateFromStorage();
+        bindEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
